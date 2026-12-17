@@ -1,0 +1,39 @@
+<section class="section">
+  <div class="section-heading">
+    <p class="eyebrow">Learn from experienced people</p>
+    <h2>Trainers</h2>
+    <p>Meet the accredited trainers who help learners build knowledge and practical experience.</p>
+  </div>
+
+  <div class="search-box">
+    <label for="trainers-search">Search trainers by name</label>
+    <input
+      #searchBox
+      type="search"
+      id="trainers-search"
+      placeholder="Search trainers by name"
+      autocomplete="off"
+      [value]="query()"
+      (input)="query.set(searchBox.value)"
+    />
+  </div>
+
+  <div class="card-grid" aria-live="polite">
+    @for (trainer of results(); track trainer.id) {
+      <article class="card trainer-card">
+        <div class="trainer-avatar" aria-hidden="true">{{ trainer.name.charAt(0).toUpperCase() }}</div>
+        <h3>{{ trainer.name }}</h3>
+        <p class="card-highlight">{{ trainer.specialization }}</p>
+        <p class="card-text">Training center: {{ centerName(trainer.trainingCenterId) }}</p>
+        <div class="card-meta">
+          <span class="status-badge">Accredited ({{ trainer.accreditationStatus }})</span>
+          <span class="card-date">Accredited on {{ trainer.accreditationDate | date: 'd MMMM y' }}</span>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (results().length === 0) {
+    <p class="empty-message">{{ emptyMessage() }}</p>
+  }
+</section>

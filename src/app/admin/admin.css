@@ -1,0 +1,161 @@
+.section {
+  padding: 36px 0 64px;
+}
+h1,
+h2,
+dd {
+  color: var(--navy);
+}
+.toolbar,
+.actions,
+dl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.actions {
+  justify-content: flex-start;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 355px), 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+article,
+table,
+tr {
+  border: 1px solid var(--border);
+}
+article {
+  padding: 24px;
+  border-radius: 12px;
+  border-top: 4px solid var(--blue);
+  background: linear-gradient(white, #f5f9fc);
+}
+dl {
+  margin-top: 16px;
+}
+dd {
+  font-size: 2rem;
+  font-weight: bold;
+}
+dl div:nth-child(2) dd {
+  color: var(--green-text);
+}
+button {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.92);
+}
+.outline {
+  background: var(--light-blue);
+  color: var(--navy);
+}
+.withdraw,
+.off {
+  background: #fff1ee;
+  color: #982e23;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  margin-top: 20px;
+}
+th,
+td {
+  text-align: left;
+  padding: 14px 10px;
+  overflow-wrap: anywhere;
+}
+th {
+  background: var(--navy);
+  color: white;
+  overflow-wrap: normal;
+}
+tbody tr:hover {
+  background: #f8fafc;
+}
+[role='status'] {
+  color: var(--green-text);
+  overflow-wrap: anywhere;
+}
+dialog {
+  margin: auto;
+  border: none;
+  border-radius: 14px;
+  width: min(460px, 94vw);
+  color: var(--navy);
+}
+dialog::backdrop {
+  background: #142b4a99;
+}
+form {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+label {
+  font-weight: bold;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  padding: 9px;
+  border: 1px solid #99abba;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+}
+small {
+  color: #982e23;
+}
+@media (max-width: 1000px) {
+  table,
+  tbody,
+  tr {
+    display: block;
+    border: none;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  tr {
+    border: 1px solid var(--border);
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+  }
+  td {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 6px;
+    justify-items: start;
+    padding: 6px;
+  }
+  td:before {
+    content: attr(data-label);
+    color: var(--blue);
+  }
+}

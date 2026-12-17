@@ -1,0 +1,117 @@
+<div class="toolbar">
+  <h2>Manage Courses</h2>
+  @if (!visible()) {
+    <button (click)="open()" [disabled]="!trainers().length">Add Course</button>
+  }
+</div>
+@if (!trainers().length) {
+  <p>
+    No trainers are associated with this center. Ask Admin to assign a trainer before adding a
+    course.
+  </p>
+}
+<p role="status">{{ message() }}</p>
+@if (visible()) {
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <h3>{{ editing() === null ? 'Add' : 'Edit' }} Course</h3>
+    <label
+      >Title
+      <input formControlName="title" type="text" />
+      @if (form.controls.title.touched && form.controls.title.invalid) {
+        <small role="alert">Title is required.</small>
+      }
+    </label>
+    <label
+      >Description
+      <textarea formControlName="description"></textarea>
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <small role="alert">Description is required.</small>
+      }
+    </label>
+    <label
+      >Trainer
+      <select formControlName="trainerId">
+        <option [ngValue]="0" disabled>Select a trainer</option>
+        @for (t of trainers(); track t.id) {
+          <option [ngValue]="t.id">{{ t.name }} · {{ t.accreditationStatus }}</option>
+        }
+      </select>
+      @if (form.controls.trainerId.touched && form.controls.trainerId.invalid) {
+        <small role="alert">Select a trainer from this center.</small>
+      }
+    </label>
+    <label
+      >Training hours
+      <input formControlName="trainingHours" type="number" step="any" />
+      @if (form.controls.trainingHours.touched && form.controls.trainingHours.invalid) {
+        <small role="alert">Enter a number greater than zero.</small>
+      }
+    </label>
+    <label
+      >Start date
+      <input formControlName="startDate" type="date" />
+      @if (form.controls.startDate.touched && form.controls.startDate.invalid) {
+        <small role="alert">Start date is required.</small>
+      }
+    </label>
+    <label
+      >End date
+      <input formControlName="endDate" type="date" />
+      @if (form.controls.endDate.touched && form.controls.endDate.invalid) {
+        <small role="alert">End date is required.</small>
+      }
+    </label>
+    @if (form.hasError('order')) {
+      <small role="alert">End date cannot be earlier than start date.</small>
+    }
+    <div class="actions">
+      <button type="submit">Save</button
+      ><button type="button" class="outline" (click)="visible.set(false)">Cancel</button>
+    </div>
+  </form>
+} @else {
+  <label class="search"
+    >Search by title<input
+      #search
+      type="search"
+      [value]="query()"
+      (input)="query.set(search.value)"
+  /></label>
+  @if (results().length) {
+    <table aria-label="Courses">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Trainer</th>
+          <th>Training hours</th>
+          <th>Start date</th>
+          <th>End date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of results(); track row.id) {
+          <tr>
+            <td data-label="ID">{{ row.id }}</td>
+            <td data-label="Title">{{ row.title }}</td>
+            <td data-label="Trainer">{{ directory.findById(row.trainerId)?.name }}</td>
+            <td data-label="Training hours">{{ row.trainingHours }}</td>
+            <td data-label="Start date">{{ row.startDate }}</td>
+            <td data-label="End date">{{ row.endDate }}</td>
+            <td data-label="Actions">
+              <div class="actions">
+                <button class="outline" (click)="open(row)">Edit</button
+                ><button class="withdraw" (click)="remove(row)">Remove</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty-message">
+      {{ query().trim() ? 'No matching courses.' : 'No courses at this center yet.' }}
+    </p>
+  }
+}

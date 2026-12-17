@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  flex: 1;
+}
+
+.not-found {
+  max-width: 620px;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 10px 0 14px;
+  color: var(--navy);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+.not-found > p:not(.eyebrow) {
+  margin-bottom: 28px;
+  color: var(--muted);
+}

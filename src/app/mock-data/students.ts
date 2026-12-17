@@ -1,0 +1,73 @@
+import { Student } from '../models/student';
+export const STUDENTS: Student[] = [
+  {
+    id: 1,
+    fullName: 'Lina Reed',
+    email: 'lina.reed@example.org',
+    phone: '+1 202 555 0100',
+    trainingCenterId: 1,
+  },
+  {
+    id: 2,
+    fullName: 'Adam Dale',
+    email: 'adam.dale@example.org',
+    phone: '+1 202 555 0101',
+    trainingCenterId: 1,
+  },
+  {
+    id: 3,
+    fullName: 'Sami Lane',
+    email: 'sami.lane@example.org',
+    phone: '+1 202 555 0102',
+    trainingCenterId: 2,
+  },
+  {
+    id: 4,
+    fullName: 'Noor Wells',
+    email: 'noor.wells@example.org',
+    phone: '+1 202 555 0103',
+    trainingCenterId: 3,
+  },
+  {
+    id: 5,
+    fullName: 'Bella Frost',
+    email: 'bella.frost@example.org',
+    phone: '+1 202 555 0104',
+    trainingCenterId: 4,
+  },
+  {
+    id: 6,
+    fullName: 'Ian Moss',
+    email: 'ian.moss@example.org',
+    phone: '+1 202 555 0105',
+    trainingCenterId: 5,
+  },
+  {
+    id: 7,
+    fullName: 'Dana Ford',
+    email: 'dana.ford@example.org',
+    phone: '+1 202 555 0106',
+    trainingCenterId: 5,
+  },
+  {
+    id: 8,
+    fullName: 'Rami Hart',
+    email: 'rami.hart@example.org',
+    phone: '+1 202 555 0107',
+    trainingCenterId: 6,
+  },
+  {
+    id: 9,
+    fullName: 'Tara West',
+    email: 'tara.west@example.org',
+    phone: '+1 202 555 0108',
+    trainingCenterId: 7,
+  },
+  {
+    id: 10,
+    fullName: 'Ava Gray',
+    email: 'ava.gray@example.org',
+    phone: '+1 202 555 0109',
+    trainingCenterId: 8,
+  },
+];

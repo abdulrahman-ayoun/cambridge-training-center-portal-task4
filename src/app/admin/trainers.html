@@ -1,0 +1,107 @@
+<section class="section">
+  <admin-nav />
+  <div class="toolbar">
+    <h1>Manage Trainers</h1>
+    <button (click)="open(editor)">Add Trainer</button>
+  </div>
+  <p role="status">{{ message() }}</p>
+  <dialog #editor aria-labelledby="editor-title">
+    <form [formGroup]="form" (ngSubmit)="save(editor)">
+      <h2 id="editor-title">{{ editing() === null ? 'Add' : 'Edit' }} Trainer</h2>
+      <label
+        >Name
+        <input formControlName="name" type="text" />
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small role="alert">Name is required.</small>
+        }
+      </label>
+      <label
+        >Specialization
+        <input formControlName="specialization" type="text" />
+        @if (form.controls.specialization.touched && form.controls.specialization.invalid) {
+          <small role="alert">Specialization is required.</small>
+        }
+      </label>
+      <label
+        >Training center
+        <select formControlName="trainingCenterId">
+          <option [ngValue]="0" disabled>Select a center</option>
+          @for (center of centers.all(); track center.id) {
+            <option [ngValue]="center.id">
+              {{ center.name }} ({{ center.accreditationStatus }})
+            </option>
+          }
+        </select>
+        @if (form.controls.trainingCenterId.touched && form.controls.trainingCenterId.invalid) {
+          <small role="alert">{{
+            form.controls.trainingCenterId.hasError('assigned')
+              ? 'Reassign or remove this trainer’s courses before changing centers.'
+              : 'Select an existing center.'
+          }}</small>
+        }
+      </label>
+      <label
+        >Accreditation status
+        <select formControlName="accreditationStatus">
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+        @if (
+          form.controls.accreditationStatus.touched && form.controls.accreditationStatus.invalid
+        ) {
+          <small role="alert">Accreditation status is required.</small>
+        }
+      </label>
+      <label
+        >Accreditation date
+        <input formControlName="accreditationDate" type="date" />
+        @if (form.controls.accreditationDate.touched && form.controls.accreditationDate.invalid) {
+          <small role="alert">Accreditation date is required.</small>
+        }
+      </label>
+      <div class="actions">
+        <button type="submit">Save</button
+        ><button class="outline" type="button" (click)="editor.close()">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <table aria-label="Trainers">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Training center</th>
+        <th>Status</th>
+        <th>Accreditation date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of service.all(); track item.id) {
+        <tr>
+          <td data-label="ID">{{ item.id }}</td>
+          <td data-label="Name">
+            <strong>{{ item.name }}</strong>
+          </td>
+          <td data-label="Specialization">{{ item.specialization }}</td>
+          <td data-label="Training center">{{ centers.findById(item.trainingCenterId)?.name }}</td>
+          <td data-label="Status">
+            <span class="status-badge" [class.off]="item.accreditationStatus === 'Inactive'">{{
+              item.accreditationStatus
+            }}</span>
+          </td>
+          <td data-label="Accreditation date">{{ item.accreditationDate }}</td>
+          <td data-label="Actions">
+            <div class="actions">
+              <button class="outline" (click)="open(editor, item)">Edit</button>
+              @if (item.accreditationStatus === 'Active') {
+                <button class="withdraw" (click)="withdraw(item)">Withdraw</button>
+              }
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

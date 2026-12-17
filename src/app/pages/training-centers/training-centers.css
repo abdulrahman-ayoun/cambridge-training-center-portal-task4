@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  flex: 1;
+}
+
+/* Center cards: text is left-aligned inside a padded content area. */
+.center-card .card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}

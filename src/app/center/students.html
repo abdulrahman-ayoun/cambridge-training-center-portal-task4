@@ -1,0 +1,76 @@
+<div class="toolbar">
+  <h2>Manage Students</h2>
+  @if (!visible()) {
+    <button (click)="open()">Add Student</button>
+  }
+</div>
+
+<p role="status">{{ message() }}</p>
+@if (visible()) {
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <h3>{{ editing() === null ? 'Add' : 'Edit' }} Student</h3>
+    <label
+      >Full name
+      <input formControlName="fullName" type="text" />
+      @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+        <small role="alert">Full name is required.</small>
+      }
+    </label>
+    <label
+      >Email
+      <input formControlName="email" type="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small role="alert">Enter a valid email address.</small>
+      }
+    </label>
+    <label
+      >Phone
+      <input formControlName="phone" type="tel" />
+      @if (form.controls.phone.touched && form.controls.phone.invalid) {
+        <small role="alert">Phone is required.</small>
+      }
+    </label>
+
+    <div class="actions">
+      <button type="submit">Save</button
+      ><button type="button" class="outline" (click)="visible.set(false)">Cancel</button>
+    </div>
+  </form>
+} @else {
+  <label class="search"
+    >Search by name<input #search type="search" [value]="query()" (input)="query.set(search.value)"
+  /></label>
+  @if (results().length) {
+    <table aria-label="Students">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of results(); track row.id) {
+          <tr>
+            <td data-label="ID">{{ row.id }}</td>
+            <td data-label="Full name">{{ row.fullName }}</td>
+            <td data-label="Email">{{ row.email }}</td>
+            <td data-label="Phone">{{ row.phone }}</td>
+            <td data-label="Actions">
+              <div class="actions">
+                <button class="outline" (click)="open(row)">Edit</button
+                ><button class="withdraw" (click)="remove(row)">Remove</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="empty-message">
+      {{ query().trim() ? 'No matching students.' : 'No students at this center yet.' }}
+    </p>
+  }
+}

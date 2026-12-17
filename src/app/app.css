@@ -1,0 +1,12 @@
+/* Navbar on top, footer at the bottom, page content in between. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  flex: 1;
+}
+
+/* Trainer cards: centered content with an initial-letter avatar. */
+.trainer-card {
+  padding: 28px 22px 22px;
+  text-align: center;
+}
+
+.trainer-card .card-meta {
+  justify-content: center;
+}
+
+.trainer-avatar {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--light-blue);
+  color: var(--blue);
+  font-size: 1.8rem;
+  font-weight: 800;
+  transition: background 0.2s, color 0.2s;
+}
+
+.trainer-card:hover .trainer-avatar {
+  background: var(--blue);
+  color: var(--white);
+}

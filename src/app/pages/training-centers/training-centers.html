@@ -1,0 +1,40 @@
+<section class="section">
+  <div class="section-heading">
+    <p class="eyebrow">Where learning happens</p>
+    <h2>Training Centers</h2>
+    <p>Explore accredited training centers and the learning opportunities they provide.</p>
+  </div>
+
+  <div class="search-box">
+    <label for="centers-search">Search training centers by name</label>
+    <input
+      #searchBox
+      type="search"
+      id="centers-search"
+      placeholder="Search training centers by name"
+      autocomplete="off"
+      [value]="query()"
+      (input)="query.set(searchBox.value)"
+    />
+  </div>
+
+  <div class="card-grid" aria-live="polite">
+    @for (center of results(); track center.id) {
+      <article class="card center-card">
+        <div class="card-content">
+          <h3>{{ center.name }}</h3>
+          <p class="card-highlight">{{ center.location }}</p>
+          <p class="card-text">{{ center.description }}</p>
+          <div class="card-meta">
+            <span class="status-badge">Accredited ({{ center.accreditationStatus }})</span>
+            <span class="card-date">Accredited on {{ center.accreditationDate | date: 'd MMMM y' }}</span>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (results().length === 0) {
+    <p class="empty-message">{{ emptyMessage() }}</p>
+  }
+</section>
